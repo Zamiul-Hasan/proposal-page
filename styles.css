@@ -856,3 +856,170 @@ html, body {
     height: 50px;
   }
 }
+
+
+/* ===========================
+   Organized Top Bar, Step Progress & VIP Date Pass
+   =========================== */
+.top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  pointer-events: none;
+}
+
+.top-bar > * {
+  pointer-events: auto;
+}
+
+.step-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 192, 209, 0.18);
+  backdrop-filter: blur(12px);
+}
+
+.step-dot {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: rgba(255, 245, 247, 0.45);
+  transition: color 0.35s ease;
+  white-space: nowrap;
+}
+
+.step-dot.active {
+  color: var(--gold);
+}
+
+.step-dot.done {
+  color: var(--rose-glow);
+}
+
+.step-sep {
+  width: 14px;
+  height: 1px;
+  background: rgba(255, 192, 209, 0.22);
+}
+
+.stage-wrapper {
+  padding-top: 76px;
+}
+
+.glass-card {
+  padding: 40px 36px 36px;
+}
+
+.reason-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 18px;
+  margin-bottom: 18px;
+}
+
+.reason-label {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 209, 102, 0.16);
+  border: 1px solid rgba(255, 209, 102, 0.35);
+  margin-right: 0;
+}
+
+.flip-trio {
+  margin-bottom: 28px;
+}
+
+.letter-sign {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.letter-sign.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.date-ticket {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  padding: 14px 18px;
+}
+
+.date-ticket[hidden] {
+  display: none;
+}
+
+.ticket-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ticket-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.btn-copy-date {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 209, 102, 0.45);
+  background: rgba(255, 209, 102, 0.15);
+  color: var(--gold);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.btn-copy-date:hover {
+  background: var(--gold);
+  color: #1f0a1a;
+}
+
+@media (max-width: 640px) {
+  .top-bar {
+    padding: 12px 14px;
+  }
+  .step-dots {
+    padding: 6px 11px;
+    gap: 6px;
+  }
+  .step-dot {
+    font-size: 0.68rem;
+  }
+  .step-sep {
+    width: 8px;
+  }
+  .reason-pill {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .date-ticket {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

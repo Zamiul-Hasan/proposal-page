@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Ambient Canvas for Floating Hearts, Starlight & Celebration Fireworks -->
+  <!-- Ambient Canvas for Starlight, Petals, Cursor Sparkles & Fireworks -->
   <canvas id="fxCanvas" aria-hidden="true"></canvas>
 
   <!-- Dreamy Aurora Glow Background -->
@@ -20,8 +20,16 @@
     <div class="aurora-blob blob-3"></div>
   </div>
 
-  <!-- Top Controls -->
-  <div class="top-controls">
+  <!-- Top Bar: Step Indicator & Sound Toggle -->
+  <header class="top-bar">
+    <div class="step-dots" aria-label="Story progress">
+      <span class="step-dot active" data-step="0">01 &bull; The Note</span>
+      <span class="step-sep"></span>
+      <span class="step-dot" data-step="1">02 &bull; The Question</span>
+      <span class="step-sep"></span>
+      <span class="step-dot" data-step="2">03 &bull; Our Story</span>
+    </div>
+
     <button class="icon-pill" id="soundToggle" aria-label="Toggle romantic sound effects" title="Toggle Sound">
       <svg class="sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
@@ -35,13 +43,13 @@
       </svg>
       <span id="soundLabel">Sound On</span>
     </button>
-  </div>
+  </header>
 
   <main class="stage-wrapper">
     <!-- STAGE 1: Sealed Love Envelope -->
     <section class="stage active" id="stageEnvelope" aria-label="Sealed invitation">
       <div class="envelope-scene">
-        <p class="eyebrow-note">You have received a secret note ✨</p>
+        <p class="eyebrow-note">You have received a private invitation ✨</p>
         <div class="envelope" id="envelopeBtn" role="button" tabindex="0" aria-label="Open love letter">
           <div class="envelope-back"></div>
           <div class="letter-preview">
@@ -75,12 +83,12 @@
         <span class="handwritten-tag">From the bottom of my heart</span>
         <h1 class="proposal-title">Do You Love Me?</h1>
         <p class="proposal-subtitle" id="pleadingText">
-          Every moment feels brighter with you around. Answer honestly! ✨
+          Every moment feels warmer and brighter with you around. Answer honestly! ✨
         </p>
 
-        <!-- Interactive Reasons Carousel -->
+        <!-- Clean Rotating Reason Banner -->
         <div class="reason-pill" id="reasonPill">
-          <span class="reason-label">Little Reason:</span>
+          <span class="reason-label">Why You</span>
           <span class="reason-text" id="reasonText">Your smile makes even ordinary days unforgettable.</span>
         </div>
 
@@ -103,17 +111,6 @@
               <div class="flip-front"><span>🌙</span>Us Together</div>
               <div class="flip-back">My favorite story ever</div>
             </div>
-          </div>
-        </div>
-
-        <!-- Love Meter -->
-        <div class="love-meter-wrap" aria-hidden="true">
-          <div class="love-meter-top">
-            <span>My Heartbeat</span>
-            <span id="lovePercent">100% Yours</span>
-          </div>
-          <div class="love-meter-track">
-            <div class="love-meter-fill" id="loveMeterFill"></div>
           </div>
         </div>
 
@@ -146,36 +143,40 @@
             </defs>
           </svg>
         </div>
+
         <div class="celebration-badge">Officially Ours 💖</div>
         <h1 class="celebration-title">You Said Yes!</h1>
         <p class="celebration-lead">
-          Now let&rsquo;s write the most beautiful story together &mdash; one laugh, one adventure, and a thousand memories at a time.
+          Let&rsquo;s write the most beautiful story together &mdash; one laugh, one adventure, and a thousand memories at a time.
         </p>
 
         <div class="love-letter-box">
           <p class="letter-greeting">My Dearest,</p>
           <p id="typedLetter"></p>
-          <p class="letter-sign">Forever Yours ❤️</p>
+          <p class="letter-sign" id="letterSign">Forever Yours ❤️</p>
         </div>
 
         <!-- Interactive Date Night Picker -->
         <div class="date-picker">
-          <p class="date-picker-title">Pick our first celebration date:</p>
+          <p class="date-picker-title">Choose our first celebration date:</p>
           <div class="date-chips" id="dateChips">
-            <button class="date-chip" data-date="Sunset Coffee & Long Walk ☕🌅">☕ Sunset Coffee &amp; Walk</button>
+            <button class="date-chip" data-date="Sunset Coffee &amp; Long Walk ☕🌅">☕ Sunset Coffee &amp; Walk</button>
             <button class="date-chip" data-date="Candlelight Dinner 🕯️🍝">🕯️ Candlelight Dinner</button>
-            <button class="date-chip" data-date="Stargazing & Ice Cream 🌌🍦">🌌 Stargazing &amp; Ice Cream</button>
+            <button class="date-chip" data-date="Stargazing &amp; Ice Cream 🌌🍦">🌌 Stargazing &amp; Ice Cream</button>
             <button class="date-chip" data-date="Cozy Movie Night 🎬🍿">🎬 Cozy Movie Night</button>
           </div>
           <div class="date-ticket" id="dateTicket" hidden>
-            <span class="ticket-label">Date Locked In:</span>
-            <strong id="selectedDateText"></strong>
+            <div class="ticket-info">
+              <span class="ticket-label">VIP Date Pass</span>
+              <strong id="selectedDateText"></strong>
+            </div>
+            <button class="btn-copy-date" id="copyDateBtn" type="button">Copy Note</button>
           </div>
         </div>
 
         <div class="celebration-actions">
-          <button class="btn-celebrate-more" id="fireworksBtn">Launch More Fireworks ✨</button>
-          <button class="btn-replay" id="replayBtn">Replay Moment</button>
+          <button class="btn-celebrate-more" id="fireworksBtn">Launch Fireworks ✨</button>
+          <button class="btn-replay" id="replayBtn">Replay</button>
         </div>
       </div>
     </section>

@@ -507,3 +507,53 @@ document.querySelectorAll('.flip-tile').forEach((tile) => {
     playTone(660, 0.14, 0, 'triangle', 0.04);
   });
 });
+
+
+// ===========================
+// Step Progress Sync, Signature Reveal & Copy Date Note
+// ===========================
+const stepDots = document.querySelectorAll('.step-dot');
+
+function updateStepIndicator(activeIdx) {
+  stepDots.forEach((dot, idx) => {
+    dot.classList.toggle('active', idx === activeIdx);
+    dot.classList.toggle('done', idx < activeIdx);
+  });
+}
+
+const origShowStage = showStage;
+showStage = function (target) {
+  origShowStage(target);
+  if (target === stageEnvelope) updateStepIndicator(0);
+  else if (target === stageProposal) updateStepIndicator(1);
+  else if (target === stageCelebration) updateStepIndicator(2);
+};
+
+// Reveal signature smoothly when love letter finishes typing
+const letterSign = document.getElementById('letterSign');
+const origTypeLoveLetter = typeLoveLetter;
+typeLoveLetter = function () {
+  if (letterSign) letterSign.classList.remove('visible');
+  origTypeLoveLetter();
+  setTimeout(() => {
+    if (letterSign) letterSign.classList.add('visible');
+  }, letterContent.length * 26 + 200);
+};
+
+// Copy selected date note to clipboard
+const copyDateBtn = document.getElementById('copyDateBtn');
+if (copyDateBtn) {
+  copyDateBtn.addEventListener('click', async () => {
+    const chosen = selectedDateText.textContent || 'Our First Date';
+    const msg = `I said YES! ❤️ Let's go for: ${chosen}`;
+    try {
+      await navigator.clipboard.writeText(msg);
+      copyDateBtn.textContent = 'Copied! 💖';
+      setTimeout(() => {
+        copyDateBtn.textContent = 'Copy Note';
+      }, 2000);
+    } catch (_) {
+      copyDateBtn.textContent = 'Ready to Share!';
+    }
+  });
+}
