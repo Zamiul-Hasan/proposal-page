@@ -939,3 +939,175 @@ html, body {
     align-items: flex-start;
   }
 }
+
+
+/* ===========================
+   Page 2 (Story) & Page 5 (Promises) Styles
+   =========================== */
+.story-header {
+  background: linear-gradient(135deg, #c02659 0%, #9b1b46 100%);
+  color: #ffffff;
+  padding: 28px 32px;
+  display: grid;
+  grid-template-columns: 1.2fr 0.85fr;
+  align-items: center;
+  gap: 16px;
+}
+
+.story-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.7rem, 3.5vw, 2.2rem);
+  margin-bottom: 8px;
+}
+
+.story-subtitle {
+  font-size: 0.92rem;
+  color: rgba(255, 240, 245, 0.9);
+  line-height: 1.5;
+}
+
+.story-duo-2d {
+  width: 175px;
+  height: 130px;
+  margin: 0 auto;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.2));
+}
+
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+  text-align: left;
+}
+
+.memory-card {
+  background: var(--blush-bg);
+  border: 1px solid rgba(190, 37, 88, 0.14);
+  border-radius: 16px;
+  padding: 16px 14px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.memory-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(190, 37, 88, 0.1);
+}
+
+.memory-num {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #ffffff;
+  background: var(--berry);
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.memory-card h3 {
+  font-size: 0.92rem;
+  color: var(--ink);
+  margin-bottom: 5px;
+}
+
+.memory-card p {
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+
+/* Paw animations for Bear Mascot */
+.paw-left {
+  animation: pawWaveL 2.4s ease-in-out infinite;
+}
+
+.paw-right {
+  animation: pawWaveR 2.4s ease-in-out infinite;
+}
+
+@keyframes pawWaveL {
+  0%, 100% { transform: rotate(-18deg) translateY(0); }
+  50% { transform: rotate(-28deg) translateY(-4px); }
+}
+
+@keyframes pawWaveR {
+  0%, 100% { transform: rotate(18deg) translateY(0); }
+  50% { transform: rotate(28deg) translateY(-4px); }
+}
+
+/* Page 5: Promises */
+.promises-banner {
+  background: linear-gradient(135deg, #c02659 0%, #9b1b46 100%);
+  color: #ffffff;
+  padding: 26px 32px 12px;
+  text-align: center;
+}
+
+.holding-hands-2d {
+  width: 210px;
+  height: 115px;
+  margin: 6px auto 0;
+  display: block;
+}
+
+.promise-list {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.promise-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 13px;
+  background: var(--blush-bg);
+  border: 1px solid rgba(190, 37, 88, 0.14);
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.promise-item:hover {
+  transform: translateX(3px);
+  border-color: var(--berry);
+}
+
+.promise-item input[type="checkbox"] {
+  accent-color: var(--berry);
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.certificate-box {
+  background: linear-gradient(135deg, #fff5f8, #ffe4ec);
+  border: 1.5px dashed var(--berry);
+  border-radius: 14px;
+  padding: 14px 18px;
+  margin-bottom: 22px;
+}
+
+.certificate-box p {
+  margin-top: 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .story-header {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 24px 20px;
+  }
+  .memory-grid {
+    grid-template-columns: 1fr;
+  }
+}

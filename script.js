@@ -217,11 +217,13 @@ function animateCanvas() {
 animateCanvas();
 
 // ===========================
-// Stage Management & Progress
+// Stage Management & Progress (5 Pages)
 // ===========================
 const stageEnvelope = document.getElementById('stageEnvelope');
+const stageStory = document.getElementById('stageStory');
 const stageProposal = document.getElementById('stageProposal');
 const stageCelebration = document.getElementById('stageCelebration');
+const stagePromises = document.getElementById('stagePromises');
 const stepDots = document.querySelectorAll('.step-dot');
 
 function updateStepIndicator(activeIdx) {
@@ -232,24 +234,36 @@ function updateStepIndicator(activeIdx) {
 }
 
 function showStage(target) {
-  [stageEnvelope, stageProposal, stageCelebration].forEach((s) => s.classList.remove('active'));
+  [stageEnvelope, stageStory, stageProposal, stageCelebration, stagePromises].forEach((s) =>
+    s.classList.remove('active')
+  );
   target.classList.add('active');
   if (target === stageEnvelope) updateStepIndicator(0);
-  else if (target === stageProposal) updateStepIndicator(1);
-  else if (target === stageCelebration) updateStepIndicator(2);
+  else if (target === stageStory) updateStepIndicator(1);
+  else if (target === stageProposal) updateStepIndicator(2);
+  else if (target === stageCelebration) updateStepIndicator(3);
+  else if (target === stagePromises) updateStepIndicator(4);
 }
 
-// Stage 1: Envelope Open
+// Page 1 -> Page 2
 const envelopeBtn = document.getElementById('envelopeBtn');
 const openEnvelopeBtn = document.getElementById('openEnvelopeBtn');
+const toQuestionBtn = document.getElementById('toQuestionBtn');
 
 function openEnvelope() {
   if (envelopeBtn.classList.contains('opening')) return;
   envelopeBtn.classList.add('opening');
   playOpenChime();
   setTimeout(() => {
-    showStage(stageProposal);
+    showStage(stageStory);
   }, 680);
+}
+
+if (toQuestionBtn) {
+  toQuestionBtn.addEventListener('click', () => {
+    playOpenChime();
+    showStage(stageProposal);
+  });
 }
 
 envelopeBtn.addEventListener('click', openEnvelope);
@@ -410,16 +424,38 @@ yesBtn.addEventListener('click', () => {
   typeLoveLetter();
 });
 
+const toPromisesBtn = document.getElementById('toPromisesBtn');
+const finalFireworksBtn = document.getElementById('finalFireworksBtn');
+const certificateSummary = document.getElementById('certificateSummary');
+
 dateChips.forEach((chip) => {
   chip.addEventListener('click', () => {
     dateChips.forEach((c) => c.classList.remove('selected'));
     chip.classList.add('selected');
-    selectedDateText.textContent = chip.getAttribute('data-date') || chip.textContent;
+    const chosen = chip.getAttribute('data-date') || chip.textContent;
+    selectedDateText.textContent = chosen;
+    if (certificateSummary) {
+      certificateSummary.textContent = `Sealed with love & locked in for: ${chosen}`;
+    }
     dateTicket.hidden = false;
     playOpenChime();
     spawnFirework(cw * 0.5, ch * 0.65, 24);
   });
 });
+
+if (toPromisesBtn) {
+  toPromisesBtn.addEventListener('click', () => {
+    playOpenChime();
+    showStage(stagePromises);
+  });
+}
+
+if (finalFireworksBtn) {
+  finalFireworksBtn.addEventListener('click', () => {
+    playCelebrationChord();
+    launchCelebrationShow();
+  });
+}
 
 if (copyDateBtn) {
   copyDateBtn.addEventListener('click', async () => {
