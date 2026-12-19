@@ -1,117 +1,152 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Do You Love Me?</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      background: linear-gradient(120deg, #ff9a9e, #fad0c4, #fbc2eb);
-      animation: bgAnimation 6s infinite alternate;
-      overflow: hidden;
-    }
-
-    @keyframes bgAnimation {
-      0% { background-position: 0% 50%; }
-      100% { background-position: 100% 50%; }
-    }
-
-    .container {
-      text-align: center;
-      background: rgba(255, 255, 255, 0.9);
-      padding: 30px 50px;
-      border-radius: 15px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-      animation: fadeIn 2s ease-out;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: scale(0.8); }
-      to { opacity: 1; transform: scale(1); }
-    }
-
-    h1 {
-      font-size: 3rem;
-      color: #ff6b6b;
-      margin-bottom: 20px;
-    }
-
-    p {
-      font-size: 1.2rem;
-      margin: 10px 0;
-      color: #555;
-    }
-
-    .buttons {
-      margin-top: 20px;
-      display: flex;
-      gap: 20px;
-      justify-content: center;
-    }
-
-    button {
-      font-size: 1.2rem;
-      padding: 15px 30px;
-      color: white;
-      background: #ff6b6b;
-      border: none;
-      border-radius: 50px;
-      cursor: pointer;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-      transition: transform 0.3s ease, background 0.3s ease;
-    }
-
-    button:hover {
-      background: #ff3b3b;
-    }
-
-    button.no {
-      position: relative;
-    }
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Special Question For You ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="container">
-    <h1>Do You Love Me? ❤️</h1>
-    <p>Answer honestly! 😜</p>
-    <div class="buttons">
-      <button class="yes" onclick="handleYes()">Yes</button>
-      <button class="no" onmouseover="moveNoButton()">No</button>
-    </div>
+  <!-- Ambient Canvas for Floating Hearts, Starlight & Celebration Fireworks -->
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+  <!-- Dreamy Aurora Glow Background -->
+  <div class="aurora-bg" aria-hidden="true">
+    <div class="aurora-blob blob-1"></div>
+    <div class="aurora-blob blob-2"></div>
+    <div class="aurora-blob blob-3"></div>
   </div>
 
-  <script>
-    const noButton = document.querySelector('.no');
+  <!-- Top Controls -->
+  <div class="top-controls">
+    <button class="icon-pill" id="soundToggle" aria-label="Toggle romantic sound effects" title="Toggle Sound">
+      <svg class="sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+      <svg class="sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+      <span id="soundLabel">Sound On</span>
+    </button>
+  </div>
 
-    function moveNoButton() {
-      const container = document.querySelector('.container');
-      const containerRect = container.getBoundingClientRect();
-      const noButtonRect = noButton.getBoundingClientRect();
+  <main class="stage-wrapper">
+    <!-- STAGE 1: Sealed Love Envelope -->
+    <section class="stage active" id="stageEnvelope" aria-label="Sealed invitation">
+      <div class="envelope-scene">
+        <p class="eyebrow-note">You have received a secret note ✨</p>
+        <div class="envelope" id="envelopeBtn" role="button" tabindex="0" aria-label="Open love letter">
+          <div class="envelope-back"></div>
+          <div class="letter-preview">
+            <span class="letter-script">For Someone Special...</span>
+          </div>
+          <div class="envelope-front"></div>
+          <div class="envelope-flap"></div>
+          <div class="wax-seal" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </div>
+        </div>
+        <button class="open-hint-btn" id="openEnvelopeBtn">
+          Tap the Wax Seal to Open
+          <span class="sparkle-arrow">&rarr;</span>
+        </button>
+      </div>
+    </section>
 
-      // Generate new random position within the container
-      const newTop = Math.random() * (containerRect.height - noButtonRect.height);
-      const newLeft = Math.random() * (containerRect.width - noButtonRect.width);
+    <!-- STAGE 2: The Proposal Card -->
+    <section class="stage" id="stageProposal" aria-label="Proposal question">
+      <div class="glass-card tilt-card" id="proposalCard">
+        <div class="heart-emblem" aria-hidden="true">
+          <div class="heart-pulse-ring"></div>
+          <svg class="main-heart" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
 
-      noButton.style.position = 'absolute';
-      noButton.style.top = `${newTop}px`;
-      noButton.style.left = `${newLeft}px`;
-    }
+        <span class="handwritten-tag">From the bottom of my heart</span>
+        <h1 class="proposal-title">Do You Love Me?</h1>
+        <p class="proposal-subtitle" id="pleadingText">
+          Every moment feels brighter with you around. Answer honestly! ✨
+        </p>
 
-    function handleYes() {
-      const container = document.querySelector('.container');
-      container.innerHTML = `
-        <h1>Congrats! 🥰</h1>
-        <p>Now...!</p>
-        <p>Let’s create a beautiful story together. ❤️</p>
-      `;
-      container.style.animation = "fadeIn 1s ease-out";
-    }
-  </script>
+        <!-- Interactive Reasons Carousel -->
+        <div class="reason-pill" id="reasonPill">
+          <span class="reason-label">Little Reason:</span>
+          <span class="reason-text" id="reasonText">Your smile makes even ordinary days unforgettable.</span>
+        </div>
+
+        <!-- Love Meter -->
+        <div class="love-meter-wrap" aria-hidden="true">
+          <div class="love-meter-top">
+            <span>My Heartbeat</span>
+            <span id="lovePercent">100% Yours</span>
+          </div>
+          <div class="love-meter-track">
+            <div class="love-meter-fill" id="loveMeterFill"></div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="buttons-area" id="buttonsArea">
+          <button class="btn-yes" id="yesBtn">
+            <span class="btn-shine"></span>
+            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+            Yes, Forever!
+          </button>
+          <button class="btn-no" id="noBtn">No</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 3: Grand Celebration & Date Planner -->
+    <section class="stage" id="stageCelebration" aria-label="Celebration">
+      <div class="glass-card celebration-card">
+        <div class="celebration-badge">Officially Ours 💖</div>
+        <h1 class="celebration-title">You Said Yes!</h1>
+        <p class="celebration-lead">
+          Now let&rsquo;s write the most beautiful story together &mdash; one laugh, one adventure, and a thousand memories at a time.
+        </p>
+
+        <div class="love-letter-box">
+          <p class="letter-greeting">My Dearest,</p>
+          <p id="typedLetter"></p>
+          <p class="letter-sign">Forever Yours ❤️</p>
+        </div>
+
+        <!-- Interactive Date Night Picker -->
+        <div class="date-picker">
+          <p class="date-picker-title">Pick our first celebration date:</p>
+          <div class="date-chips" id="dateChips">
+            <button class="date-chip" data-date="Sunset Coffee & Long Walk ☕🌅">☕ Sunset Coffee &amp; Walk</button>
+            <button class="date-chip" data-date="Candlelight Dinner 🕯️🍝">🕯️ Candlelight Dinner</button>
+            <button class="date-chip" data-date="Stargazing & Ice Cream 🌌🍦">🌌 Stargazing &amp; Ice Cream</button>
+            <button class="date-chip" data-date="Cozy Movie Night 🎬🍿">🎬 Cozy Movie Night</button>
+          </div>
+          <div class="date-ticket" id="dateTicket" hidden>
+            <span class="ticket-label">Date Locked In:</span>
+            <strong id="selectedDateText"></strong>
+          </div>
+        </div>
+
+        <div class="celebration-actions">
+          <button class="btn-celebrate-more" id="fireworksBtn">Launch More Fireworks ✨</button>
+          <button class="btn-replay" id="replayBtn">Replay Moment</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
 </body>
 </html>
