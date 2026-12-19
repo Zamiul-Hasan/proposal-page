@@ -10,14 +10,17 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Ambient Canvas for Starlight, Petals, Cursor Sparkles & Fireworks -->
+  <!-- Ambient Canvas for Floating Hearts, Petals & Celebration Confetti -->
   <canvas id="fxCanvas" aria-hidden="true"></canvas>
 
-  <!-- Dreamy Aurora Glow Background -->
-  <div class="aurora-bg" aria-hidden="true">
-    <div class="aurora-blob blob-1"></div>
-    <div class="aurora-blob blob-2"></div>
-    <div class="aurora-blob blob-3"></div>
+  <!-- Soft Blush & Berry Decorative Background -->
+  <div class="bg-pattern" aria-hidden="true">
+    <div class="bg-circle c1"></div>
+    <div class="bg-circle c2"></div>
+    <!-- Dashed Heart Trail SVG (from reference) -->
+    <svg class="dashed-trail" viewBox="0 0 300 120" fill="none">
+      <path class="trail-path" d="M10 95 C 70 20, 140 110, 210 45 C 245 15, 275 30, 290 20" stroke="#e6688f" stroke-width="2" stroke-dasharray="6 6" stroke-linecap="round"/>
+    </svg>
   </div>
 
   <!-- Top Bar: Step Indicator & Sound Toggle -->
@@ -27,7 +30,7 @@
       <span class="step-sep"></span>
       <span class="step-dot" data-step="1">02 &bull; The Question</span>
       <span class="step-sep"></span>
-      <span class="step-dot" data-step="2">03 &bull; Our Story</span>
+      <span class="step-dot" data-step="2">03 &bull; Celebration</span>
     </div>
 
     <button class="icon-pill" id="soundToggle" aria-label="Toggle romantic sound effects" title="Toggle Sound">
@@ -46,137 +49,229 @@
   </header>
 
   <main class="stage-wrapper">
-    <!-- STAGE 1: Sealed Love Envelope -->
+    <!-- STAGE 1: Cute 2D Mascot & Sealed Love Letter -->
     <section class="stage active" id="stageEnvelope" aria-label="Sealed invitation">
       <div class="envelope-scene">
-        <p class="eyebrow-note">You have received a private invitation ✨</p>
-        <div class="envelope" id="envelopeBtn" role="button" tabindex="0" aria-label="Open love letter">
-          <div class="envelope-back"></div>
-          <div class="letter-preview">
-            <span class="letter-script">For Someone Special...</span>
-          </div>
-          <div class="envelope-front"></div>
-          <div class="envelope-flap"></div>
-          <div class="wax-seal" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-            </svg>
+        <span class="script-accent">love note</span>
+        <p class="eyebrow-note">Someone special sent you a secret message ✨</p>
+
+        <!-- 2D Illustrated Mascot + Envelope -->
+        <div class="envelope-wrap">
+          <svg class="mascot-2d" viewBox="0 0 140 130" aria-hidden="true">
+            <!-- Cute 2D Bear-Cupid peeking above envelope -->
+            <circle cx="38" cy="34" r="14" fill="#f7c5cc"/>
+            <circle cx="38" cy="34" r="8" fill="#e67e96"/>
+            <circle cx="102" cy="34" r="14" fill="#f7c5cc"/>
+            <circle cx="102" cy="34" r="8" fill="#e67e96"/>
+            <ellipse cx="70" cy="64" rx="40" ry="36" fill="#ffd9df"/>
+            <!-- Rosy cheeks -->
+            <ellipse cx="46" cy="70" rx="7" ry="4" fill="#ff8fa3" opacity="0.7"/>
+            <ellipse cx="94" cy="70" rx="7" ry="4" fill="#ff8fa3" opacity="0.7"/>
+            <!-- Blinking Eyes -->
+            <g class="mascot-eyes">
+              <circle cx="55" cy="58" r="4.2" fill="#3d1c2a"/>
+              <circle cx="56.5" cy="56.5" r="1.4" fill="#ffffff"/>
+              <circle cx="85" cy="58" r="4.2" fill="#3d1c2a"/>
+              <circle cx="86.5" cy="56.5" r="1.4" fill="#ffffff"/>
+            </g>
+            <!-- Nose & Smile -->
+            <ellipse cx="70" cy="67" rx="4.5" ry="3.2" fill="#be2558"/>
+            <path d="M64 73 Q70 79 76 73" stroke="#be2558" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <!-- Floating mini heart -->
+            <path class="mascot-heart" d="M114 22 c-2-4-8-3-8 2 0 4 8 9 8 9s8-5 8-9c0-5-6-6-8-2z" fill="#d6336c"/>
+          </svg>
+
+          <div class="envelope" id="envelopeBtn" role="button" tabindex="0" aria-label="Open love letter">
+            <div class="envelope-back"></div>
+            <div class="letter-preview">
+              <span class="letter-script">For You, With Love</span>
+            </div>
+            <div class="envelope-front"></div>
+            <div class="envelope-flap"></div>
+            <div class="wax-seal" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+            </div>
           </div>
         </div>
+
         <button class="open-hint-btn" id="openEnvelopeBtn">
-          Tap the Wax Seal to Open
+          Tap the Heart Seal to Open
           <span class="sparkle-arrow">&rarr;</span>
         </button>
       </div>
     </section>
 
-    <!-- STAGE 2: The Proposal Card -->
+    <!-- STAGE 2: Editorial Berry-Rose & White Proposal Card with 2D Couple -->
     <section class="stage" id="stageProposal" aria-label="Proposal question">
-      <div class="glass-card tilt-card" id="proposalCard">
-        <div class="heart-emblem" aria-hidden="true">
-          <div class="heart-pulse-ring"></div>
-          <svg class="main-heart" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-          </svg>
-        </div>
-
-        <span class="handwritten-tag">From the bottom of my heart</span>
-        <h1 class="proposal-title">Do You Love Me?</h1>
-        <p class="proposal-subtitle" id="pleadingText">
-          Every moment feels warmer and brighter with you around. Answer honestly! ✨
-        </p>
-
-        <!-- Clean Rotating Reason Banner -->
-        <div class="reason-pill" id="reasonPill">
-          <span class="reason-label">Why You</span>
-          <span class="reason-text" id="reasonText">Your smile makes even ordinary days unforgettable.</span>
-        </div>
-
-        <!-- Interactive 3D Flip Mini-Cards -->
-        <div class="flip-trio" aria-label="Three things I adore about you">
-          <div class="flip-tile" tabindex="0">
-            <div class="flip-inner">
-              <div class="flip-front"><span>✨</span>Your Smile</div>
-              <div class="flip-back">Lights up my whole world</div>
-            </div>
+      <div class="editorial-card tilt-card" id="proposalCard">
+        <!-- Top Berry Banner with 2D Couple in Heart Frame (Reference Row 2 Col 1) -->
+        <div class="card-hero-banner">
+          <div class="banner-text">
+            <span class="banner-eyebrow">Hello &amp; Honestly...</span>
+            <h1 class="proposal-title">Do You Love Me?</h1>
+            <p class="proposal-subtitle" id="pleadingText">
+              Every moment feels warmer and brighter with you around.
+            </p>
           </div>
-          <div class="flip-tile" tabindex="0">
-            <div class="flip-inner">
-              <div class="flip-front"><span>🌸</span>Your Vibe</div>
-              <div class="flip-back">Feels like home to me</div>
-            </div>
-          </div>
-          <div class="flip-tile" tabindex="0">
-            <div class="flip-inner">
-              <div class="flip-front"><span>🌙</span>Us Together</div>
-              <div class="flip-back">My favorite story ever</div>
-            </div>
-          </div>
-        </div>
 
-        <!-- Action Buttons -->
-        <div class="buttons-area" id="buttonsArea">
-          <button class="btn-yes" id="yesBtn">
-            <span class="btn-shine"></span>
-            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true">
-              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          <div class="couple-heart-frame" aria-hidden="true">
+            <svg class="couple-2d" viewBox="0 0 180 165">
+              <!-- Soft heart backdrop -->
+              <path d="M90 150 C90 150 18 106 18 54 C18 28 38 12 60 12 C75 12 85 21 90 30 C95 21 105 12 120 12 C142 12 162 28 162 54 C162 106 90 150 90 150Z" fill="#fff0f4" stroke="rgba(255,255,255,0.6)" stroke-width="4"/>
+              <!-- 2D Boy Character (Left) -->
+              <g class="char-left">
+                <!-- Shoulders/Suit -->
+                <path d="M40 135 C40 105 52 96 68 96 C82 96 90 106 90 135 Z" fill="#2b2d42"/>
+                <path d="M62 96 L68 118 L74 96 Z" fill="#ffffff"/>
+                <!-- Head & Hair -->
+                <circle cx="67" cy="72" r="19" fill="#f7c5a8"/>
+                <path d="M48 70 C48 52 60 47 72 49 C83 51 87 60 86 70 C80 61 62 59 48 70Z" fill="#2b2d42"/>
+                <!-- Smile & Eye -->
+                <circle cx="75" cy="72" r="2.2" fill="#2b2d42"/>
+                <path d="M72 80 Q76 83 80 80" stroke="#b55d4c" stroke-width="2" fill="none" stroke-linecap="round"/>
+              </g>
+              <!-- 2D Girl Character (Right) -->
+              <g class="char-right">
+                <!-- Dress -->
+                <path d="M88 135 C88 106 98 96 114 96 C130 96 140 106 140 135 Z" fill="#d6336c"/>
+                <!-- Back Hair -->
+                <path d="M92 68 C92 48 134 48 134 74 L136 108 L92 108 Z" fill="#4a192c"/>
+                <!-- Head -->
+                <circle cx="112" cy="73" r="18" fill="#fbd3bc"/>
+                <!-- Bangs -->
+                <path d="M94 70 C97 53 125 53 130 71 C120 62 105 63 94 70Z" fill="#4a192c"/>
+                <!-- Eye & Blush -->
+                <circle cx="104" cy="73" r="2.2" fill="#2b2d42"/>
+                <ellipse cx="108" cy="79" rx="4" ry="2.2" fill="#ff8fa3" opacity="0.65"/>
+                <path d="M101 81 Q105 84 109 81" stroke="#b55d4c" stroke-width="2" fill="none" stroke-linecap="round"/>
+              </g>
+              <!-- Floating Center Heart -->
+              <path class="couple-heart-pop" d="M90 48 c-3-6-11-4-11 2 0 5 11 12 11 12s11-7 11-12c0-6-8-8-11-2z" fill="#e11d48"/>
             </svg>
-            Yes, Forever!
-          </button>
-          <button class="btn-no" id="noBtn">No</button>
+          </div>
+        </div>
+
+        <!-- Clean White Body Section -->
+        <div class="card-body-clean">
+          <!-- Rotating Reason Banner -->
+          <div class="reason-pill" id="reasonPill">
+            <span class="reason-label">Sweet Note</span>
+            <span class="reason-text" id="reasonText">Your smile makes even ordinary days unforgettable.</span>
+          </div>
+
+          <!-- 3 Cute 2D Valentine Option / Flip Cards (Reference Row 1 Col 2) -->
+          <div class="flip-trio" aria-label="Three things I adore about you">
+            <div class="flip-tile" tabindex="0">
+              <div class="flip-inner">
+                <div class="flip-front">
+                  <svg class="mini-2d-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
+                  </svg>
+                  <span>Your Smile</span>
+                </div>
+                <div class="flip-back">Lights up my whole world ✨</div>
+              </div>
+            </div>
+
+            <div class="flip-tile" tabindex="0">
+              <div class="flip-inner">
+                <div class="flip-front">
+                  <svg class="mini-2d-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                  </svg>
+                  <span>Your Vibe</span>
+                </div>
+                <div class="flip-back">Feels like home to me 🌸</div>
+              </div>
+            </div>
+
+            <div class="flip-tile" tabindex="0">
+              <div class="flip-inner">
+                <div class="flip-front">
+                  <svg class="mini-2d-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                  <span>Us Together</span>
+                </div>
+                <div class="flip-back">My favorite story ever 🌙</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="buttons-area" id="buttonsArea">
+            <button class="btn-yes" id="yesBtn">
+              <span class="btn-shine"></span>
+              <svg viewBox="0 0 24 24" fill="currentColor" width="19" height="19" aria-hidden="true">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+              Yes, Forever!
+            </button>
+            <button class="btn-no" id="noBtn">No</button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- STAGE 3: Grand Celebration & Date Planner -->
+    <!-- STAGE 3: Celebration of Love (Hot-Air Balloon + Clouds Reference) -->
     <section class="stage" id="stageCelebration" aria-label="Celebration">
-      <div class="glass-card celebration-card">
-        <div class="draw-heart-wrap" aria-hidden="true">
-          <svg class="draw-heart-svg" viewBox="0 0 64 60" fill="none">
-            <path class="draw-heart-path" d="M32 54C32 54 6 38 6 19.5C6 11.49 12.49 5 20.5 5C25.32 5 29.58 7.35 32 10.97C34.42 7.35 38.68 5 43.5 5C51.51 5 58 11.49 58 19.5C58 38 32 54 32 54Z" stroke="url(#heartGrad)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <defs>
-              <linearGradient id="heartGrad" x1="6" y1="5" x2="58" y2="54" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#ff4d79"/>
-                <stop offset="0.5" stop-color="#ffd166"/>
-                <stop offset="1" stop-color="#ff85a2"/>
-              </linearGradient>
-            </defs>
+      <div class="editorial-card celebration-card">
+        <!-- Berry Sky Banner with 2D Heart Hot-Air Balloon & Clouds -->
+        <div class="celebration-sky">
+          <div class="sky-text">
+            <span class="celebration-badge">Officially Ours 💖</span>
+            <h1 class="celebration-title">Celebration of Love</h1>
+          </div>
+
+          <svg class="balloon-scene" viewBox="0 0 220 140" aria-hidden="true">
+            <!-- Sun/Moon -->
+            <circle cx="176" cy="34" r="16" fill="#ffd166" opacity="0.9"/>
+            <!-- Heart Hot-Air Balloon -->
+            <g class="balloon-float">
+              <path d="M105 92 C105 92 66 68 66 40 C66 24 78 14 91 14 C99 14 103 19 105 24 C107 19 111 14 119 14 C132 14 144 24 144 40 C144 68 105 92 105 92Z" fill="#ff758f"/>
+              <path d="M105 92 C105 92 86 68 86 40 C86 24 96 14 105 24 C114 14 124 24 124 40 C124 68 105 92 105 92Z" fill="#ff4d79" opacity="0.55"/>
+              <line x1="94" y1="90" x2="98" y2="108" stroke="#fff5f7" stroke-width="1.6"/>
+              <line x1="116" y1="90" x2="112" y2="108" stroke="#fff5f7" stroke-width="1.6"/>
+              <rect x="96" y="108" width="18" height="12" rx="3" fill="#ffd166"/>
+            </g>
+            <!-- Fluffy Clouds -->
+            <path class="clouds-wave" d="M0 140 L0 122 Q20 108 42 120 Q66 102 92 118 Q118 104 145 120 Q175 104 202 118 Q214 112 220 118 L220 140 Z" fill="#ffffff"/>
           </svg>
         </div>
 
-        <div class="celebration-badge">Officially Ours 💖</div>
-        <h1 class="celebration-title">You Said Yes!</h1>
-        <p class="celebration-lead">
-          Let&rsquo;s write the most beautiful story together &mdash; one laugh, one adventure, and a thousand memories at a time.
-        </p>
-
-        <div class="love-letter-box">
-          <p class="letter-greeting">My Dearest,</p>
-          <p id="typedLetter"></p>
-          <p class="letter-sign" id="letterSign">Forever Yours ❤️</p>
-        </div>
-
-        <!-- Interactive Date Night Picker -->
-        <div class="date-picker">
-          <p class="date-picker-title">Choose our first celebration date:</p>
-          <div class="date-chips" id="dateChips">
-            <button class="date-chip" data-date="Sunset Coffee &amp; Long Walk ☕🌅">☕ Sunset Coffee &amp; Walk</button>
-            <button class="date-chip" data-date="Candlelight Dinner 🕯️🍝">🕯️ Candlelight Dinner</button>
-            <button class="date-chip" data-date="Stargazing &amp; Ice Cream 🌌🍦">🌌 Stargazing &amp; Ice Cream</button>
-            <button class="date-chip" data-date="Cozy Movie Night 🎬🍿">🎬 Cozy Movie Night</button>
+        <div class="card-body-clean">
+          <div class="love-letter-box">
+            <p class="letter-greeting">My Dearest,</p>
+            <p id="typedLetter"></p>
+            <p class="letter-sign" id="letterSign">Forever Yours ❤️</p>
           </div>
-          <div class="date-ticket" id="dateTicket" hidden>
-            <div class="ticket-info">
-              <span class="ticket-label">VIP Date Pass</span>
-              <strong id="selectedDateText"></strong>
+
+          <!-- Interactive Date Night Picker -->
+          <div class="date-picker">
+            <p class="date-picker-title">Choose our first celebration date:</p>
+            <div class="date-chips" id="dateChips">
+              <button class="date-chip" data-date="Sunset Coffee &amp; Long Walk ☕🌅">☕ Sunset Coffee &amp; Walk</button>
+              <button class="date-chip" data-date="Candlelight Dinner 🕯️🍝">🕯️ Candlelight Dinner</button>
+              <button class="date-chip" data-date="Stargazing &amp; Ice Cream 🌌🍦">🌌 Stargazing &amp; Ice Cream</button>
+              <button class="date-chip" data-date="Cozy Movie Night 🎬🍿">🎬 Cozy Movie Night</button>
             </div>
-            <button class="btn-copy-date" id="copyDateBtn" type="button">Copy Note</button>
+            <div class="date-ticket" id="dateTicket" hidden>
+              <div class="ticket-info">
+                <span class="ticket-label">VIP Date Pass</span>
+                <strong id="selectedDateText"></strong>
+              </div>
+              <button class="btn-copy-date" id="copyDateBtn" type="button">Copy Note</button>
+            </div>
           </div>
-        </div>
 
-        <div class="celebration-actions">
-          <button class="btn-celebrate-more" id="fireworksBtn">Launch Fireworks ✨</button>
-          <button class="btn-replay" id="replayBtn">Replay</button>
+          <div class="celebration-actions">
+            <button class="btn-celebrate-more" id="fireworksBtn">Launch Fireworks ✨</button>
+            <button class="btn-replay" id="replayBtn">Replay</button>
+          </div>
         </div>
       </div>
     </section>
