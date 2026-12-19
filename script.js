@@ -382,3 +382,128 @@ replayBtn.addEventListener('click', () => {
   envelopeBtn.classList.remove('opening');
   showStage(stageEnvelope);
 });
+
+
+// ===========================
+// Creative FX: Shooting Stars, Drifting Petals, Cursor Sparkle Trail & Flip Tiles
+// ===========================
+const petals = Array.from({ length: 14 }, () => ({
+  x: Math.random() * cw,
+  y: Math.random() * ch,
+  w: 6 + Math.random() * 6,
+  h: 10 + Math.random() * 8,
+  vy: 0.45 + Math.random() * 0.65,
+  vx: -0.25 + Math.random() * 0.5,
+  rot: Math.random() * Math.PI * 2,
+  vrot: (Math.random() - 0.5) * 0.025,
+  alpha: 0.22 + Math.random() * 0.28
+}));
+
+const shootingStars = [];
+const cursorTrail = [];
+
+setInterval(() => {
+  if (Math.random() > 0.35) {
+    shootingStars.push({
+      x: Math.random() * cw * 0.75,
+      y: Math.random() * ch * 0.35,
+      len: 70 + Math.random() * 70,
+      speed: 9 + Math.random() * 5,
+      alpha: 0.9
+    });
+  }
+}, 2600);
+
+window.addEventListener('pointermove', (e) => {
+  if (cursorTrail.length < 35) {
+    cursorTrail.push({
+      x: e.clientX,
+      y: e.clientY,
+      size: 4 + Math.random() * 4,
+      alpha: 0.75,
+      vx: (Math.random() - 0.5) * 0.7,
+      vy: -0.4 - Math.random() * 0.6,
+      isHeart: Math.random() > 0.65
+    });
+  }
+}, { passive: true });
+
+function animateExtraFX() {
+  // Drifting rose petals
+  petals.forEach((p) => {
+    p.y += p.vy;
+    p.x += p.vx + Math.sin(p.y * 0.015) * 0.45;
+    p.rot += p.vrot;
+    if (p.y > ch + 20) {
+      p.y = -20;
+      p.x = Math.random() * cw;
+    }
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rot);
+    ctx.globalAlpha = p.alpha;
+    ctx.fillStyle = '#ff85a2';
+    ctx.beginPath();
+    ctx.ellipse(0, 0, p.w * 0.5, p.h * 0.5, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  });
+
+  // Shooting stars
+  for (let i = shootingStars.length - 1; i >= 0; i--) {
+    const s = shootingStars[i];
+    s.x += s.speed;
+    s.y += s.speed * 0.45;
+    s.alpha -= 0.022;
+    if (s.alpha <= 0) {
+      shootingStars.splice(i, 1);
+      continue;
+    }
+    ctx.save();
+    const grad = ctx.createLinearGradient(s.x, s.y, s.x - s.len, s.y - s.len * 0.45);
+    grad.addColorStop(0, `rgba(255, 240, 245, ${s.alpha})`);
+    grad.addColorStop(1, 'rgba(255, 240, 245, 0)');
+    ctx.strokeStyle = grad;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(s.x, s.y);
+    ctx.lineTo(s.x - s.len, s.y - s.len * 0.45);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Cursor sparkle & mini-heart trail
+  for (let i = cursorTrail.length - 1; i >= 0; i--) {
+    const c = cursorTrail[i];
+    c.x += c.vx;
+    c.y += c.vy;
+    c.alpha -= 0.028;
+    if (c.alpha <= 0) {
+      cursorTrail.splice(i, 1);
+      continue;
+    }
+    if (c.isHeart) {
+      drawHeartShape(c.x, c.y, c.size * 1.4, '#ff85a2', c.alpha);
+    } else {
+      ctx.save();
+      ctx.globalAlpha = c.alpha;
+      ctx.fillStyle = '#ffd166';
+      ctx.beginPath();
+      ctx.arc(c.x, c.y, c.size * 0.35, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  requestAnimationFrame(animateExtraFX);
+}
+
+animateExtraFX();
+
+// Tap/Click support for 3D Flip Tiles (especially on mobile)
+document.querySelectorAll('.flip-tile').forEach((tile) => {
+  tile.addEventListener('click', () => {
+    tile.classList.toggle('flipped');
+    playTone(660, 0.14, 0, 'triangle', 0.04);
+  });
+});
